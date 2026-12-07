@@ -1,3 +1,11 @@
+## Revisão de experiência e monitoramento — v2.8.15 (07/12/2026)
+
+- Crédito do criador: Erick de Oliveira Martins · DACG.
+- Novo atendimento global limpa todos os formulários, erros, resumos temporários e eventual seção de impressão. Não interfere nos cálculos, tabelas ou PDFs.
+- Esclarecimento de que os materiais PDF exigem internet; o cache do aplicativo não comprova leitura dos materiais.
+- Monitor diário acrescenta ícone aos hashes SHA-256 e confere os dois PDFs públicos por bytes às segundas-feiras e em execução manual. Não consulta dados de usuários. Nenhum serviço novo.
+- Homologação em aparelhos, leitor de tela e revisão independente das referências científicas permanecem pendentes. O pipeline automático Render precisa ter seu gatilho comprovado; não modificar credenciais nem fórmulas sem validação.
+
 ## Confirmação de cache offline — v2.8.14 (05/11/2026)
 
 A interface agora verifica, localmente, se o Service Worker está ativado e se

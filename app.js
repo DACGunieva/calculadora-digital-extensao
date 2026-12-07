@@ -352,7 +352,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
         cachesApi:window.caches,src,baseUrl:location.href,
       });
       informarCacheOffline(confirmado
-        ? 'Recursos da calculadora preparados para próximas visitas offline. Versão atual verificada.'
+        ? 'Recursos da calculadora preparados para próximas visitas offline. Versão atual verificada. Os PDFs de estudo precisam de conexão.'
         : 'Cache offline da versão atual ainda não confirmado. Abra com internet e recarregue após a atualização.');
     }catch(_){
       informarCacheOffline('Cache offline não confirmado neste navegador. Use conexão para reabrir a ferramenta.');
@@ -370,7 +370,21 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }else{
   informarCacheOffline('Este navegador ou contexto não oferece instalação offline confirmada.');
 }
-window.addEventListener('pageshow',()=>{ $('imc-form').reset();$('pfe-form').reset();$('waist-form').reset();profileToggle();$('imc-result').innerHTML=INITIAL_IMC;$('pfe-result').innerHTML=INITIAL_PFE;$('waist-result').innerHTML=INITIAL_WAIST;LATEST_SUMMARY.imc=null;LATEST_SUMMARY.pfe=null;LATEST_SUMMARY.waist=null;showError('imc-error','');showError('pfe-error','');showError('waist-error','');});
+function limparTodosAtendimentos(){
+  $('imc-form').reset();$('pfe-form').reset();$('waist-form').reset();
+  profileToggle();
+  $('imc-result').innerHTML=INITIAL_IMC;$('pfe-result').innerHTML=INITIAL_PFE;$('waist-result').innerHTML=INITIAL_WAIST;
+  LATEST_SUMMARY.imc=null;LATEST_SUMMARY.pfe=null;LATEST_SUMMARY.waist=null;
+  showError('imc-error','');showError('pfe-error','');showError('waist-error','');
+  $('resumo-para-impressao')?.remove();
+  $('statusLimpezaAtendimentos').textContent='';
+}
+window.addEventListener('pageshow',limparTodosAtendimentos);
+$('limparTodosAtendimentos').addEventListener('click',()=>{
+  limparTodosAtendimentos();
+  $('statusLimpezaAtendimentos').textContent='Campos e resultados de todas as ferramentas limpos neste dispositivo.';
+  activateTab('imc',true);
+});
 
 /* Tema da Calculadora Digital DACG — preferência local, nunca dados de atendimento. */
 (function () {

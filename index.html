@@ -11,9 +11,9 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./styles.css?v=2.8.14">
+  <link rel="stylesheet" href="./styles.css?v=2.8.15">
   <title>Calculadora Digital | Extensão em Saúde</title>
-  <script type="module" defer src="./app.js?v=2.8.14"></script>
+  <script type="module" defer src="./app.js?v=2.8.15"></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Pular para o conteúdo</a>
@@ -23,7 +23,7 @@
         <span class="brand-logo" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 21h7l4-9 5 17 4-8h6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="18" stroke="currentColor" opacity=".35" stroke-width="1.5"/></svg>
         </span>
-        <div class="brand-copy"><span class="brand-top">EXTENSÃO EM SAÚDE</span><strong>Calculadora Digital</strong><span class="brand-creator">Criador: Erick de Oliveira Martins · Coordenador de Extensões (DACG)</span></div>
+        <div class="brand-copy"><span class="brand-top">EXTENSÃO EM SAÚDE</span><strong>Calculadora Digital</strong><span class="brand-creator">Criador: Erick de Oliveira Martins · DACG</span></div>
       </div>
       <div class="header-actions"><a class="header-help" href="#metodologia"><span class="header-help-icon" aria-hidden="true">?</span> Entenda os cálculos</a><button type="button" class="theme-toggle" id="btnTemaCalculadora" aria-label="Ativar tema escuro" aria-pressed="false" title="Ativar tema escuro"><span class="theme-symbol" aria-hidden="true">☾</span><span class="theme-toggle-label">Tema escuro</span></button></div>
     </div>
@@ -127,10 +127,12 @@
         </div>
       </div>
       <div class="privacy-strip"><span class="privacy-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13.5 2.5 6.5 12h5l-1 9.5 7-10.5h-5z"/></svg></span><div><strong>Seus dados ficam neste dispositivo.</strong><span> Nenhum resultado é armazenado, enviado a servidores ou usado para rastreamento. Ao atualizar a página, os dados desaparecem.</span></div></div>
+      <button type="button" class="text-button" id="limparTodosAtendimentos">Novo atendimento — limpar todos os campos e resultados</button>
+      <p id="statusLimpezaAtendimentos" role="status" aria-live="polite"></p>
     </section>
 
     <p id="statusConexao" class="conectividade-status container" role="status" aria-live="polite" aria-atomic="true">Os cálculos ocorrem localmente neste dispositivo.</p>
-    <p id="statusCacheOffline" class="conectividade-status container" role="status" aria-live="polite" aria-atomic="true">Verificando se os arquivos educativos estão disponíveis offline…</p>
+    <p id="statusCacheOffline" class="conectividade-status container" role="status" aria-live="polite" aria-atomic="true">Verificando os recursos da calculadora para uso offline…</p>
 
     <section class="method-section container" id="metodologia" aria-labelledby="method-title">
       <div class="method-head"><div><span class="section-kicker">PARA USAR COM RESPONSABILIDADE</span><h2 id="method-title">Metodologia e limites</h2></div></div>
@@ -142,6 +144,7 @@
     <section class="study-resources container" id="material-de-estudo" aria-labelledby="study-resources-title">
       <div class="study-resources-panel">
         <h2 id="study-resources-title">Material de Estudo</h2>
+        <p>Os PDFs de estudo precisam de conexão para serem abertos. Os cálculos já carregados continuam locais.</p>
         <a class="study-resource-card" href="./materiais/parametros-de-estudo-extensao-revisao-2026.pdf"
            target="_blank" rel="noopener noreferrer" type="application/pdf"
            aria-label="Abrir Parâmetros de Estudo às Atividades de Extensão, PDF de 21 páginas, em nova aba">
@@ -191,7 +194,7 @@
     <section class="footer-section footer-section-center" aria-label="Informações da Calculadora Digital">
       <strong>DACG · Calculadora Digital</strong>
       <span>Curso de Farmácia · UniEVANGÉLICA</span>
-      <span class="footer-caption">© 2026 · v2.8.14</span>
+      <span class="footer-caption">© 2026 · v2.8.15</span>
       <a class="footer-portal-link" href="https://certificados-dacg.onrender.com/" target="_blank" rel="noopener noreferrer">Portal DACG ↗</a>
     </section>
     <section class="footer-section footer-section-partners" aria-labelledby="footer-partners-heading">
