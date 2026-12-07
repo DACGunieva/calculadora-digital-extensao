@@ -92,22 +92,22 @@ test('outras abas da calculadora sincronizam preferência por storage',()=>{
  assert.equal(x.attributes['data-theme'],'dark');
 });
 
-test('tema está integrado aos assets servidos e cache PWA v2.8.15',()=>{
+test('tema está integrado aos assets servidos e cache PWA v2.8.16',()=>{
  assert.match(html,/id="btnTemaCalculadora"/);
  assert.match(html,/class="theme-toggle-label">Tema escuro/);
- assert.match(html,/Criador: Erick de Oliveira Martins · DACG/);
+ assert.match(html.replace(/<[^>]*>/g,''),/Criador: Erick de Oliveira Martins · DACG/);
  assert.doesNotMatch(html,/Coordenador de Extensões/);
  assert.doesNotMatch(html,/Transparência sobre o que a calculadora faz/);
  assert.match(css,/@media\(max-width:660px\)/);
  assert.match(html,/class="header-actions"/);
  assert.match(html,/aria-pressed="false"/);
  assert.match(html,/content="light dark"/);
- assert.match(html,/styles\.css\?v=2\.8\.15/);
- assert.match(html,/app\.js\?v=2\.8\.15/);
- assert.match(html,/footer-caption">© 2026 · v2\.8\.15/);
- assert.match(sw,/calculadora-extensao-static-v2\.8\.15/);
- assert.match(sw,/styles\.css\?v=2\.8\.15/);
- assert.match(sw,/app\.js\?v=2\.8\.15/);
+ assert.match(html,/styles\.css\?v=2\.8\.16/);
+ assert.match(html,/app\.js\?v=2\.8\.16/);
+ assert.match(html,/footer-caption">© 2026 · v2\.8\.16/);
+ assert.match(sw,/calculadora-extensao-static-v2\.8\.16/);
+ assert.match(sw,/styles\.css\?v=2\.8\.16/);
+ assert.match(sw,/app\.js\?v=2\.8\.16/);
  for(const selector of [
   ':root[data-theme="dark"]','.tool-tab.active','.result-side',
   '.institutional-footer','.pfe-zone-status-danger','.pfe-zone-status-warning',
@@ -119,7 +119,7 @@ test('tema está integrado aos assets servidos e cache PWA v2.8.15',()=>{
 });
 
 test('crédito do criador é sempre uma linha e nunca é omitido ou cortado',()=>{
- assert.match(html,/Criador: Erick de Oliveira Martins · DACG/);
+ assert.match(html.replace(/<[^>]*>/g,''),/Criador: Erick de Oliveira Martins · DACG/);
  assert.doesNotMatch(html,/Coordenador de Extensões/);
  assert.match(css,/\.brand-creator\{[^}]*max-width:none;[^}]*white-space:nowrap;[^}]*overflow:visible;/);
  assert.match(css,/@media\(max-width:660px\)[\s\S]*?\.brand-creator\{[^}]*white-space:nowrap;/);
