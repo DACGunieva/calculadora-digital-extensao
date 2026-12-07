@@ -19,4 +19,9 @@ jobs:
         with:
           node-version: '22'
       - name: Conferir versao publica contra package.json
-        run: node scripts/verificar-publicacao.mjs
+        run: |
+          if [ "$(date -u +%u)" = 1 ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            node scripts/verificar-publicacao.mjs --materiais
+          else
+            node scripts/verificar-publicacao.mjs
+          fi

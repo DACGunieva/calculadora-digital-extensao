@@ -32,7 +32,7 @@ test('copiar e imprimir IMC e cintura, sem PFE alterado',()=>{
 
 test('PWA preserva cache exclusivamente de assets e versão coerente',()=>{
   const versao=pkg.version;
-  assert.equal(versao,'2.8.14');
+  assert.equal(versao,'2.8.15');
   assert.ok(html.includes('styles.css?v='+versao));
   assert.ok(html.includes('app.js?v='+versao));
   assert.ok(sw.includes('calculadora-extensao-static-v'+versao));
@@ -49,4 +49,31 @@ test('status acessível confirma ativação real do cache sem tocar nas fórmula
   assert.ok(app.includes("Cache offline não confirmado neste navegador"));
   assert.ok(app.includes("Este navegador ou contexto não oferece instalação offline"));
   assert.ok(!sw.includes("statusCacheOffline"));
+});
+
+
+test('novo atendimento global apaga as três ferramentas e o resumo de impressão',()=>{
+  assert.match(html,/id="limparTodosAtendimentos"/);
+  assert.match(html,/id="statusLimpezaAtendimentos" role="status" aria-live="polite"/);
+  const inicio=app.indexOf('function limparTodosAtendimentos(){');
+  const fim=app.indexOf("window.addEventListener('pageshow',limparTodosAtendimentos);",inicio);
+  assert.ok(inicio>=0&&fim>inicio);
+  const apagados=[],erros=[],elementos={};
+  for(const kind of ['imc','pfe','waist']){
+    elementos[kind+'-form']={reset:()=>apagados.push(kind)};
+    elementos[kind+'-result']={innerHTML:'dado fictício'};
+  }
+  elementos['resumo-para-impressao']={remove:()=>apagados.push('print')};
+  elementos.statusLimpezaAtendimentos={textContent:'anterior'};
+  const resumo={imc:'a',pfe:'b',waist:'c'};
+  const executar=new Function('$','profileToggle','INITIAL_IMC','INITIAL_PFE','INITIAL_WAIST','LATEST_SUMMARY','showError',
+    app.slice(inicio,fim)+'; limparTodosAtendimentos();');
+  executar(id=>elementos[id],()=>{},'IMC','PFE','CINTURA',resumo,(id,msg)=>erros.push([id,msg]));
+  assert.deepEqual(apagados,['imc','pfe','waist','print']);
+  assert.deepEqual(resumo,{imc:null,pfe:null,waist:null});
+  assert.equal(elementos['imc-result'].innerHTML,'IMC');
+  assert.equal(elementos['pfe-result'].innerHTML,'PFE');
+  assert.equal(elementos['waist-result'].innerHTML,'CINTURA');
+  assert.deepEqual(erros,[['imc-error',''],['pfe-error',''],['waist-error','']]);
+  assert.equal(elementos.statusLimpezaAtendimentos.textContent,'');
 });

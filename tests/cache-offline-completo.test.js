@@ -12,7 +12,7 @@ runInNewContext(app.slice(inicio,fim)+'\nthis.check=cacheOfflineCompleto;',sandb
 const check=sandbox.check;
 
 const base='https://calculadora.test/';
-const version='2.8.14';
+const version='2.8.15';
 const required=['./','./index.html','./styles.css?v='+version,'./app.js?v='+version,
   './calculations.js','./bmi-who-data.js','./assets/icon.svg','./manifest.webmanifest'];
 const cached=new Set(required.map(a=>new URL(a,base).href));
