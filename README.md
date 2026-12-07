@@ -1,3 +1,9 @@
+## Painel administrativo de extensões — v2.8.16 (07/12/2026)
+
+- O ponto do i do crédito do criador abre a central de extensões na origem autenticada do sistema de certificados. Mesmas credenciais e MFA, sem armazenar senhas ou dados acadêmicos na calculadora pública.
+- Mantém funções clínicas, cache offline e privacidade da calculadora. A entrada do painel exige internet; dados administrativos não entram no service worker.
+- O painel apresenta o recorte auditado de 2026/2, vincula as fontes oficiais e consulta metadados de certificados no servidor, sem downloads de PDFs do B2.
+
 ## Revisão de experiência e monitoramento — v2.8.15 (07/12/2026)
 
 - Crédito do criador: Erick de Oliveira Martins · DACG.

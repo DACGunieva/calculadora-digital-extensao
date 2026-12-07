@@ -607,3 +607,11 @@ h2 { font-family:Georgia,'Times New Roman',serif; font-size:34px; letter-spacing
   resize:vertical;white-space:pre-wrap;
 }
 .resumo-copia-manual:focus-visible{outline:3px solid #cc9c2e;outline-offset:2px;}
+
+
+/* Admin de extensões: o ponto do i é uma âncora discreta, não uma senha.
+   Acesso real é protegido pelo servidor de certificados. */
+.credito-i{position:relative;display:inline-block}
+.credito-pingo-admin{position:absolute;left:50%;top:-.55em;transform:translateX(-50%);width:24px;height:24px;z-index:1;border-radius:50%;text-decoration:none;cursor:pointer}
+.credito-pingo-admin:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media print{.credito-pingo-admin{display:none!important}}
