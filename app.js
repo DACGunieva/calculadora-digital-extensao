@@ -324,9 +324,12 @@ window.addEventListener('online',atualizarConectividade);
 window.addEventListener('offline',atualizarConectividade);
 atualizarConectividade();
 // Confirmação local de que a versão atual tem seus assets efetivamente cacheados.
-function informarCacheOffline(mensagem){
+function informarCacheOffline(mensagem,falha=false){
   const aviso=document.getElementById('statusCacheOffline');
-  if(aviso)aviso.textContent=mensagem;
+  if(aviso){
+    aviso.dataset.warning=falha?'true':'false';
+    aviso.textContent=mensagem;
+  }
 }
 async function cacheOfflineCompleto({controller,cachesApi,src,baseUrl}){
   if(!controller||controller.state!=='activated'||!cachesApi?.keys||!cachesApi?.open||!src)return false;
@@ -355,7 +358,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
         ? 'Recursos da calculadora preparados para próximas visitas offline. Versão atual verificada. Os PDFs de estudo precisam de conexão.'
         : 'Cache offline da versão atual ainda não confirmado. Abra com internet e recarregue após a atualização.');
     }catch(_){
-      informarCacheOffline('Cache offline não confirmado neste navegador. Use conexão para reabrir a ferramenta.');
+      informarCacheOffline('Cache offline não confirmado neste navegador. Use conexão para reabrir a ferramenta.',true);
     }
   };
   navigator.serviceWorker.addEventListener('controllerchange',conferir);
@@ -364,11 +367,11 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
       .then(()=>navigator.serviceWorker.ready)
       .then(conferir)
       .catch(()=>informarCacheOffline(
-        'Cache offline não confirmado neste navegador. Use conexão para reabrir a ferramenta.'
+        'Cache offline não confirmado neste navegador. Use conexão para reabrir a ferramenta.',true
       ));
   });
 }else{
-  informarCacheOffline('Este navegador ou contexto não oferece instalação offline confirmada.');
+  informarCacheOffline('Este navegador ou contexto não oferece instalação offline confirmada.',true);
 }
 function limparTodosAtendimentos(){
   $('imc-form').reset();$('pfe-form').reset();$('waist-form').reset();

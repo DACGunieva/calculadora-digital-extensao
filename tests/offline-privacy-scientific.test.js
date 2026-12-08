@@ -63,15 +63,15 @@ function fakeWorker({ offline = false } = {}) {
 
 test("PWA cacheia somente URLs EXATAS da lista de assets", async () => {
   const sw = fakeWorker();
-  await sw.request("https://calc.test/app.js?v=2.8.19");
-  assert.deepEqual(sw.cached, ["https://calc.test/app.js?v=2.8.19"]);
-  await sw.request("https://calc.test/app.js?v=2.8.19&peso=65");
+  await sw.request("https://calc.test/app.js?v=2.8.20");
+  assert.deepEqual(sw.cached, ["https://calc.test/app.js?v=2.8.20"]);
+  await sw.request("https://calc.test/app.js?v=2.8.20&peso=65");
   await sw.request("https://calc.test/?pfe=420");
   await sw.request("https://calc.test/resultado?altura=165");
   assert.equal(sw.cached.length, 1, "URL com dados ou parâmetros não pode ser armazenada");
-  await sw.request("https://calc.test/styles.css?v=2.8.19");
-  await sw.request("https://calc.test/styles.css?v=2.8.19&peso=65");
-  assert.deepEqual(sw.cached, ["https://calc.test/app.js?v=2.8.19", "https://calc.test/styles.css?v=2.8.19"]);
+  await sw.request("https://calc.test/styles.css?v=2.8.20");
+  await sw.request("https://calc.test/styles.css?v=2.8.20&peso=65");
+  assert.deepEqual(sw.cached, ["https://calc.test/app.js?v=2.8.20", "https://calc.test/styles.css?v=2.8.20"]);
   assert.deepEqual(await sw.request("https://outro.test/?peso=70"), { handled: false });
   assert.deepEqual(await sw.request("https://calc.test/atendimento", "POST"), { handled: false });
 });
