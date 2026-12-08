@@ -579,6 +579,21 @@ h2 { font-family:Georgia,'Times New Roman',serif; font-size:34px; letter-spacing
 :root[data-theme="dark"] .conectividade-status[data-offline="true"]{
   background:#3b3422;border-color:#a68e53;color:#fff0cd;
 }
+
+/* Avisos informativos de rotina não ocupam espaço visual. Regiões vivas
+   continuam acessíveis; situações reais de desconexão/falha são visíveis. */
+#statusConexao:not([data-offline="true"]), #statusCacheOffline:not([data-warning="true"]){
+  position:absolute!important;width:1px!important;height:1px!important;
+  min-height:0!important;padding:0!important;margin:-1px!important;
+  border:0!important;overflow:hidden!important;clip-path:inset(50%);
+  white-space:nowrap!important;
+}
+.conectividade-status[data-warning="true"]{
+  background:#fff5dc;border-color:#cfac6a;color:#634713;
+}
+:root[data-theme="dark"] .conectividade-status[data-warning="true"]{
+  background:#3b3422;border-color:#a68e53;color:#fff0cd;
+}
 #resumo-para-impressao{display:none;}
 @media print{
   @page{size:A4 portrait;margin:16mm;}
