@@ -63,12 +63,15 @@ function fakeWorker({ offline = false } = {}) {
 
 test("PWA cacheia somente URLs EXATAS da lista de assets", async () => {
   const sw = fakeWorker();
-  await sw.request("https://calc.test/app.js?v=2.8.16");
-  assert.deepEqual(sw.cached, ["https://calc.test/app.js?v=2.8.16"]);
-  await sw.request("https://calc.test/app.js?v=2.8.16&peso=65");
+  await sw.request("https://calc.test/app.js?v=2.8.18");
+  assert.deepEqual(sw.cached, ["https://calc.test/app.js?v=2.8.18"]);
+  await sw.request("https://calc.test/app.js?v=2.8.18&peso=65");
   await sw.request("https://calc.test/?pfe=420");
   await sw.request("https://calc.test/resultado?altura=165");
   assert.equal(sw.cached.length, 1, "URL com dados ou parâmetros não pode ser armazenada");
+  await sw.request("https://calc.test/dacg-theme-v2.css");
+  await sw.request("https://calc.test/dacg-theme-v2.css?peso=65");
+  assert.deepEqual(sw.cached, ["https://calc.test/app.js?v=2.8.18", "https://calc.test/dacg-theme-v2.css"]);
   assert.deepEqual(await sw.request("https://outro.test/?peso=70"), { handled: false });
   assert.deepEqual(await sw.request("https://calc.test/atendimento", "POST"), { handled: false });
 });

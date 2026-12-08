@@ -12,9 +12,9 @@ runInNewContext(app.slice(inicio,fim)+'\nthis.check=cacheOfflineCompleto;',sandb
 const check=sandbox.check;
 
 const base='https://calculadora.test/';
-const version='2.8.16';
+const version=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
 const required=['./','./index.html','./styles.css?v='+version,'./app.js?v='+version,
-  './calculations.js','./bmi-who-data.js','./assets/icon.svg','./manifest.webmanifest'];
+  './dacg-theme-v2.css','./calculations.js','./bmi-who-data.js','./assets/icon.svg','./manifest.webmanifest'];
 const cached=new Set(required.map(a=>new URL(a,base).href));
 const complete=(missing=null)=>({
   keys:async()=>['calculadora-extensao-static-v'+version],
@@ -27,6 +27,7 @@ test('offline só confirmado quando todos os recursos desta versão existem no c
   assert.equal(await check(opts),true);
   assert.equal(await check({...opts,cachesApi:complete(new URL('./app.js?v='+version,base).href)}),false);
   assert.equal(await check({...opts,cachesApi:complete(new URL('./bmi-who-data.js',base).href)}),false);
+  assert.equal(await check({...opts,cachesApi:complete(new URL('./dacg-theme-v2.css',base).href)}),false);
 });
 
 test('estado SW inválido, cache antigo ou versão ausente não dão falso positivo',async()=>{
