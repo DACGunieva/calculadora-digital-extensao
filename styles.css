@@ -615,3 +615,92 @@ h2 { font-family:Georgia,'Times New Roman',serif; font-size:34px; letter-spacing
 .credito-pingo-admin{position:absolute;left:50%;top:-.55em;transform:translateX(-50%);width:24px;height:24px;z-index:1;border-radius:50%;text-decoration:none;cursor:pointer}
 .credito-pingo-admin:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media print{.credito-pingo-admin{display:none!important}}
+
+/* Snapshot DACG: deve ser idêntico a dacg-theme-v2.css. Distribuído no CSS permitido pelo build do Render. */
+/* DACG design tokens v2 — identidade comum, sem alterar cores clínicas ou dados. */
+:root:root:root {
+  color-scheme:light;
+  --dacg-bg:#f7f5ee;--dacg-card:#ffffff;--dacg-soft:#f1f4ed;
+  --dacg-text:#1c2620;--dacg-muted:#5a6660;--dacg-border:#e3ddc9;
+  --dacg-link:#1b4d38;--dacg-gold:#c9a227;--dacg-focus:#1b4d38;
+  --dacg-primary:#1b4d38;--dacg-green-start:#0d2b1f;--dacg-green-end:#1b4d38;
+  --dacg-header-text:#f5f1e2;--dacg-header-muted:#d8d3bc;
+  --dacg-toggle-bg:#e9f2e9;--dacg-toggle-text:#17432e;--dacg-toggle-border:#9bbb9e;--dacg-toggle-hover:#d8e9d8;
+  --p-bg:var(--dacg-bg);--p-card:var(--dacg-card);--p-ink:var(--dacg-text);--p-muted:var(--dacg-muted);--p-line:var(--dacg-border);--p-link:var(--dacg-link);--p-gold:var(--dacg-gold);--p-forest:var(--dacg-primary);
+  --paper:var(--dacg-bg);--white:var(--dacg-card);--ink:var(--dacg-text);--muted:var(--dacg-muted);--line:var(--dacg-border);--forest:var(--dacg-primary);--forest-2:var(--dacg-link);--gold:var(--dacg-gold);
+  --bg:var(--dacg-bg);--bg-card:var(--dacg-card);--card:var(--dacg-card);--text:var(--dacg-text);--text-muted:var(--dacg-muted);--border:var(--dacg-border);--focus:var(--dacg-focus);
+  --admin-bg:var(--dacg-bg);--admin-card:var(--dacg-card);--admin-card-soft:var(--dacg-soft);--admin-text:var(--dacg-text);--admin-muted:var(--dacg-muted);--admin-border:var(--dacg-border);--admin-link:var(--dacg-link);--admin-focus:var(--dacg-focus);--admin-accent:var(--dacg-primary);
+}
+:root:root:root[data-theme="dark"] {
+  color-scheme:dark;
+  --dacg-bg:#0f1512;--dacg-card:#16201b;--dacg-soft:#1b2820;
+  --dacg-text:#eef0ea;--dacg-muted:#a9b3ac;--dacg-border:#2a352d;
+  --dacg-link:#d9b94a;--dacg-gold:#d9b94a;--dacg-focus:#f0e0a8;--dacg-primary:#285842;
+  --dacg-toggle-bg:#244734;--dacg-toggle-text:#f3de88;--dacg-toggle-border:#7fb79a;--dacg-toggle-hover:#2c523d;
+}
+@media(prefers-color-scheme:dark){
+  :root:root:root:not([data-theme="light"]){
+    color-scheme:dark;
+    --dacg-bg:#0f1512;--dacg-card:#16201b;--dacg-soft:#1b2820;
+    --dacg-text:#eef0ea;--dacg-muted:#a9b3ac;--dacg-border:#2a352d;
+    --dacg-link:#d9b94a;--dacg-gold:#d9b94a;--dacg-focus:#f0e0a8;--dacg-primary:#285842;
+    --dacg-toggle-bg:#244734;--dacg-toggle-text:#f3de88;--dacg-toggle-border:#7fb79a;--dacg-toggle-hover:#2c523d;
+  }
+}
+/* Same typographic symbols as the calculator. Old SVG markup stays inert as
+   compatibility fallback if this versioned stylesheet fails to load. */
+:root :is(.theme-toggle,.admin-theme-toggle,.portal-theme,.dacg-theme-toggle) {
+  display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;
+  width:174px!important;min-width:174px!important;max-width:174px!important;
+  height:52px!important;min-height:52px!important;max-height:52px!important;flex:0 0 174px!important;
+  padding:0 15px!important;gap:10px!important;border-radius:16px!important;
+  background:var(--dacg-toggle-bg)!important;color:var(--dacg-toggle-text)!important;
+  border:1px solid var(--dacg-toggle-border)!important;
+  cursor:pointer;white-space:nowrap;font:800 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;
+  text-decoration:none!important;text-transform:none!important;letter-spacing:0!important;
+}
+:root :is(.theme-toggle,.admin-theme-toggle,.portal-theme,.dacg-theme-toggle)[hidden]{display:none!important}
+:root :is(.theme-toggle,.admin-theme-toggle,.portal-theme,.dacg-theme-toggle):hover{background:var(--dacg-toggle-hover)!important}
+:root :is(.theme-toggle,.admin-theme-toggle,.portal-theme,.dacg-theme-toggle):focus-visible{outline:3px solid var(--dacg-focus);outline-offset:3px}
+:root :is(.theme-toggle,.admin-theme-toggle,.portal-theme,.dacg-theme-toggle) .theme-symbol{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  width:26px;height:26px;flex:0 0 26px;line-height:1;font-size:0!important;color:inherit!important;
+}
+:root :is(.theme-toggle,.admin-theme-toggle,.portal-theme,.dacg-theme-toggle) .theme-symbol svg{display:none!important}
+:root :is(.theme-toggle,.admin-theme-toggle,.portal-theme,.dacg-theme-toggle) .theme-symbol::before{
+  content:"☾";font:400 22px/1 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+:root :is(.theme-toggle,.admin-theme-toggle,.portal-theme,.dacg-theme-toggle)[aria-pressed="true"] .theme-symbol::before{content:"☀"}
+:root :is(.theme-toggle,.admin-theme-toggle,.portal-theme,.dacg-theme-toggle) .theme-toggle-label{font:inherit!important;color:inherit!important;white-space:nowrap}
+.portal-page .portal-head,.dacg-module .site-header,.dacg-aux-page .portal-header,.dacg-aux-page>header{
+  background:linear-gradient(135deg,var(--dacg-green-start),var(--dacg-green-end))!important;
+  color:var(--dacg-header-text)!important;border-bottom:3px solid #c9a227!important;
+}
+.portal-head .portal-brand h1,.dacg-module .brand strong,.dacg-aux-page>header h1{color:#f0e0a8!important}
+.portal-head .portal-brand p,.portal-head .portal-credit,.dacg-module .brand-top,.dacg-module .brand-creator,
+.dacg-module .header-help,.dacg-module .header-help:hover,.dacg-aux-page>header p,.dacg-aux-page>header .sub,.dacg-aux-page>header .portal-kicker{color:var(--dacg-header-muted)!important}
+.dacg-module .header-inner,.dacg-aux-page .portal-header-inner,.dacg-aux-page>header>div{flex-wrap:wrap;gap:12px}
+.dacg-module .header-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.dacg-aux-page>header .dacg-theme-toggle{margin-left:auto}
+.dacg-aux-page>main h1,.dacg-aux-page>main h2,.dacg-aux-page article h2,.dacg-aux-page .badge{color:var(--dacg-link)}
+.dacg-aux-page main a:not(.btn):not(.portal-button){color:var(--dacg-link)}
+.dacg-aux-page .portal-header-inner h1{color:#f0e0a8}
+.dacg-aux-themebar{display:flex;justify-content:flex-end;gap:12px;align-items:center;max-width:820px;margin:auto;padding:12px 16px;color:var(--dacg-header-text)}
+.dacg-aux-themebar a{color:inherit}
+.dacg-aux-page.portal-error{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.dacg-aux-page.portal-error main{margin:auto}
+.portal-nav,.portal-nav-calc{background:var(--dacg-card);border-bottom-color:var(--dacg-border)}
+.portal-nav a,.portal-nav-calc a{color:var(--dacg-text)}
+.portal-nav a[aria-current="page"],.portal-nav-calc a[aria-current="page"]{color:white;background:var(--dacg-primary)}
+.dacg-module .site-header .secondary{background:var(--dacg-toggle-bg);color:var(--dacg-toggle-text);border-color:var(--dacg-toggle-border)}
+@media(max-width:540px){.dacg-module .header-actions{width:100%;justify-content:flex-end}.portal-head-inner{gap:12px}.portal-head .portal-theme{margin-left:auto}}
+@media print{:root :is(.theme-toggle,.admin-theme-toggle,.portal-theme,.dacg-theme-toggle),.dacg-aux-themebar{display:none!important}}
+
+.portal-card-icon{width:44px;height:44px;display:inline-grid;place-items:center;flex:0 0 44px;background:var(--dacg-soft);border:1px solid var(--dacg-border);border-radius:13px;color:var(--dacg-link);margin-bottom:5px}
+.portal-card-icon svg{display:block;flex:none}
+.portal-card:hover .portal-card-icon{border-color:var(--dacg-gold)}
+
+/* Header controls remain legible when local modules use a dark green banner. */
+.dacg-module .site-header .header-help-icon{border-color:#9bbb9e}
+.dacg-aux-page>header .dacg-aux-themebar a{color:var(--dacg-header-text)}
+.dacg-aux-page>header .dacg-aux-themebar{justify-content:space-between}
