@@ -327,7 +327,7 @@ atualizarConectividade();
 function informarCacheOffline(mensagem,falha=false){
   const aviso=document.getElementById('statusCacheOffline');
   if(aviso){
-    aviso.dataset.warning=falha?'true':'false';
+    if(aviso.dataset)aviso.dataset.warning=falha?'true':'false';
     aviso.textContent=mensagem;
   }
 }
