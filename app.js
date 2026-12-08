@@ -336,7 +336,7 @@ async function cacheOfflineCompleto({controller,cachesApi,src,baseUrl}){
   if(!(await cachesApi.keys()).includes(nome))return false;
   const cache=await cachesApi.open(nome);
   const obrigatorios=['./','./index.html','./styles.css?v='+versao,
-    './app.js?v='+versao,'./calculations.js','./bmi-who-data.js',
+    './app.js?v='+versao,'./dacg-theme-v2.css','./calculations.js','./bmi-who-data.js',
     './assets/icon.svg','./manifest.webmanifest'];
   for(const caminho of obrigatorios){
     if(!(await cache.match(new URL(caminho,baseUrl).href)))return false;
